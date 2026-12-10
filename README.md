@@ -1,44 +1,40 @@
 # mysite
 
-Yana's personal site. A box for each category (about in the middle; work + side projects on the
-left; writing + art on the right). Each box has small connected boxes for its links and examples;
-on desktop they're tucked behind the box until it's clicked. The background follows the real sky
-in New York. Plain HTML/CSS/JS, no build step. Planned-but-not-built ideas: [`IDEAS.md`](IDEAS.md).
+Yana's personal site, zine style: each category is a torn paper scrap (different papers, tape,
+cut-out letter titles) on a photocopy-grey table. Desktop: a collage that fits one screen. Phones:
+one column, scraps a bit tilted and nudged. Plain HTML/CSS/JS, no build step. Planned-but-not-built
+ideas: [`IDEAS.md`](IDEAS.md).
 
 ## Files
 | | |
 |---|---|
 | `index.html` | All the content. |
-| `styles.css` | Look and feel (tokens at the top, then one section per part of the page). |
-| `js/sky.js` | Sky colors, light/dark, stars and the real moon (runs before the page paints). |
+| `styles.css` | Look and feel (pop color + papers at the top, then one section per part). |
 | `js/main.js` | Starts everything. |
-| `js/layout.js` | Places the boxes, draws the lines, open/close on click. |
-| `js/geometry.js` | Small math helpers for the layout. |
+| `js/zine.js` | Torn edges, tilts, cut-out titles, shrinking the type to fit one screen. |
+| `js/geometry.js` | Seeded random numbers (same look every visit). |
 | `js/widgets.js` | Email copy, NYC time + weather, last played, currently reading. |
+| `js/sky.js` | **Off for now.** The old time-of-day sky (see below). |
 | `api/now-playing.js` | Vercel function: Spotify last played / listening now. |
 | `api/reading.js` | Vercel function: Goodreads currently-reading shelf. |
 | `tests/` | `npm test` (no network needed). |
 
 ## Editing content
-Each category is a **cluster**: a main box (`<article class="card" data-card="work">`) plus small
-boxes (`class="node" data-parent="work"`).
-- **New link:** copy a `node node--link` and set `data-parent` to its main box's `data-card`.
-- **Project / writing piece (title + one sentence):** copy a `node node--link node--entry`.
-- **Art:** each piece is a `node node--art` figure with an `<img>` (its `width`/`height` set the size)
-  and a `.node__out` ↗ link (currently the Instagram profile; swap in each post's link).
-- **New category:** add an `<article class="card" data-card="…">` + its nodes; give it a width in
-  `styles.css` (`.card--… { --w: … }`) and a spot in `arrangeDesktop()` in `js/layout.js`.
+Each category is one `<article class="scrap scrap--work">`. Its title is `<h2 class="cutout">`
+(the letters get cut out automatically).
+- **New link:** add an `<a>` inside the scrap's `<p class="links">`.
+- **Project / writing piece:** copy an `<li>` in `<ul class="entries">` (link + one sentence).
+- **Art:** each pic is an `<a class="photo">` with an `<img>` inside `.photos` (link is the
+  Instagram profile for now; swap in each post's link).
+- **New category:** add an `<article class="scrap scrap--…">`, give it a paper (`--paper`) and a
+  spot in `grid-template-areas` in `styles.css`.
+- **Different random look:** change `SEED` in `js/zine.js`.
 
-## Layout (`js/layout.js`)
-Computed, but with a fixed random seed, so it's the same on every visit for a given screen size.
-Desktop tries a few arrangements and keeps one with nothing overlapping and every small box
-clearly nearest its own main box. Phones stack everything top to bottom, all open.
-
-## Sky (`js/sky.js`)
-Works out where the sun and moon are over New York right now: pale blue midday, peach at sunrise
-and sunset, a dim blue hour at dusk and dawn, navy night with faint stars, and the moon in its real
-phase only while it's up. The site is light while the sun is up and dark at night. Clouds (from the
-weather lookup) grey the sky. Colors live in the `DAY` / `NIGHT` tables at the top.
+## Sky (off for now: `js/sky.js`)
+The old background followed the real sky over New York (sun color, light/dark, stars, the moon).
+To bring it back: load `js/sky.js` in `<head>` again, add `<div class="sky"></div>` to the body, and
+restore the sky + light/dark CSS from `git show 6ed2440:styles.css`. Weather already calls
+`window.sky?.setClouds`, so clouds work again once it's loaded.
 
 ## Live bits (`js/widgets.js`)
 - **Email:** stored reversed in the HTML and only assembled on hover/click; clicking copies it.

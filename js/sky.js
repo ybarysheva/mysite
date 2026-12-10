@@ -1,3 +1,7 @@
+/* OFF FOR NOW (zine restyle, Dec 2026). Kept so the time-of-day colors can come back.
+   To re-enable: load this in <head> again (<script src="js/sky.js"></script>), add back a
+   <div class="sky"></div>, and restore the sky / light-dark CSS from commit 6ed2440
+   (git show 6ed2440:styles.css). It sets data-theme + the --sky-* / --stars / --moon vars. */
 /* The background follows the sky in New York.
    - Where the sun is right now (worked out from the date, no network) picks the colors:
      pale blue by day, peach/pink near the horizon at sunrise and sunset, a dim blue

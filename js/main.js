@@ -1,16 +1,19 @@
-// Entry point. sky.js (in <head>) has already set the colors; this lays out the boxes and
-// fills in the live bits.
+// Entry point: zine look (tears, tilts, cut-out titles) + the live bits.
+// The NY time-of-day sky (js/sky.js) is off for now; README says how to bring it back.
 
-import { initLayout, reveal } from "./layout.js";
+import { initZine, refit } from "./zine.js";
 import { initEmail, initLocal, loadListening, loadReading } from "./widgets.js";
 
 initEmail();
 initLocal();
+initZine();
+document.fonts.ready.then(refit); // type sizes change once the fonts arrive
 
-// Wait for the font (box sizes depend on it) and briefly for Spotify/Goodreads, so those boxes
-// can be part of the first layout; anything slower finds its spot when it arrives.
-const live = Promise.all([loadListening(reveal), loadReading(reveal)]);
-await Promise.all([document.fonts.ready, Promise.race([live, new Promise((r) => setTimeout(r, 1200))])]);
-initLayout();
-
-setInterval(() => document.visibilityState === "visible" && loadListening(reveal), 60_000);
+// Spotify / Goodreads boxes stay hidden until they have something to show.
+const show = (box) => {
+  box.hidden = false;
+  refit();
+};
+loadListening(show);
+loadReading(show);
+setInterval(() => document.visibilityState === "visible" && loadListening(show), 60_000);
