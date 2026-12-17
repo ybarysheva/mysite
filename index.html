@@ -6,113 +6,76 @@
   <title>Yana Barysheva</title>
   <meta name="description" content="Product designer. Also: art, writing, and small things I've built.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='white' stroke='black' stroke-width='3'/%3E%3C/svg%3E">
-  <!-- The NY time-of-day sky (js/sky.js) is switched off for now; see README to bring it back. -->
+  <!-- Unstyled for now. The NY time-of-day sky (js/sky.js) is off; see README to bring it back. -->
   <script type="module" src="js/main.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Special+Elite&display=swap">
-  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!--
-    Each category is one paper scrap (.scrap). js/zine.js tears the edges, tilts them a bit
-    and cuts the titles out of letters. Source order = reading order = phone stacking order.
-  -->
-  <main class="desk">
+  <main>
 
-    <!-- ABOUT -->
-    <article class="scrap scrap--about">
-      <h2 class="cutout">about</h2>
-      <h1 class="name">Yana Barysheva</h1>
+    <section>
+      <h2>about</h2>
+      <h1>Yana Barysheva</h1>
       <p>A dilettante in a bunch of creative fields. I like to do a lot of different things, though it feels like mostly I just wash dishes.</p>
-      <p class="links">
-        <!-- address stored reversed; assembled on hover/focus/click (js/widgets.js) -->
-        <a class="js-email" href="#" data-u="avehsyrab.y" data-d="moc.liamg">email</a>
-      </p>
+      <!-- address stored reversed; assembled on hover/focus/click (js/widgets.js) -->
+      <p><a class="js-email" href="#" data-u="avehsyrab.y" data-d="moc.liamg">email</a></p>
       <!-- filled from /api/now-playing (Spotify); stays hidden if there's nothing -->
-      <div class="live js-listening" hidden>
-        <p class="label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="js-status"></span></p>
+      <div class="js-listening" hidden>
+        <p class="js-status"></p>
         <div class="js-media"></div>
       </div>
       <!-- filled from /api/reading (Goodreads currently-reading shelf); hidden if empty -->
-      <div class="live js-reading" hidden>
-        <p class="label">currently reading</p>
-        <ul class="media-list js-media"></ul>
+      <div class="js-reading" hidden>
+        <p>currently reading</p>
+        <ul class="js-media"></ul>
       </div>
-    </article>
+    </section>
 
-    <!-- WORK -->
-    <article class="scrap scrap--work">
-      <h2 class="cutout">work</h2>
-      <p class="big">Product &amp; UX Design</p>
+    <section>
+      <h2>work</h2>
+      <p>Product &amp; UX Design</p>
       <p>15+ years of experience across tech companies of all sizes, with a special fondness for early-stage startups. Currently civic tech-minded.</p>
-      <p><span class="label">currently</span> UX Designer @ NYC Office of Technology &amp; Innovation</p>
-      <p class="links">
-        <a href="https://example.com/portfolio" target="_blank" rel="noopener">2025 portfolio</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin</a>
-      </p>
-    </article>
+      <p>currently: UX Designer @ NYC Office of Technology &amp; Innovation</p>
+      <ul>
+        <li><a href="https://example.com/portfolio" target="_blank" rel="noopener">2025 portfolio</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin</a></li>
+      </ul>
+    </section>
 
-    <!-- SIDE PROJECTS -->
-    <article class="scrap scrap--projects">
-      <h2 class="cutout">side projects</h2>
+    <section>
+      <h2>side projects</h2>
       <p>A few projects made with Claude Code.</p>
-      <ul class="entries">
-        <li>
-          <a href="https://example.com/send-cat" target="_blank" rel="noopener">Send-a-cat</a>
-          <span>Send someone a cat that says nice things.</span>
-        </li>
-        <li>
-          <a href="https://example.com/supermarket" target="_blank" rel="noopener">Supermarket Layer for Amazon Prime</a>
-          <span>I struggle with ecommerce UX for food shopping, so I made an IRL-supermarket browser add-on.</span>
-        </li>
-        <li class="has-clef">
-          <!-- bass clef: will open "bass mode" later (IDEAS.md); decorative for now -->
-          <span class="clef" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M3.5 6.5C4 2.8 8 1.4 11 2.4c3.4 1.2 4 5.6 2 9-2 3.4-5.6 6-10 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.3" cy="6.8" r="2.2" fill="currentColor"/><circle cx="17.2" cy="4.6" r="1.3" fill="currentColor"/><circle cx="17.2" cy="9.4" r="1.3" fill="currentColor"/></svg></span>
-          <a href="https://example.com/bass" target="_blank" rel="noopener">Bass Transcriber</a>
-          <span>For when you play something cool while jamming and immediately forget what you played.</span>
-        </li>
+      <ul>
+        <li><a href="https://example.com/send-cat" target="_blank" rel="noopener">Send-a-cat</a>: Send someone a cat that says nice things.</li>
+        <li><a href="https://example.com/supermarket" target="_blank" rel="noopener">Supermarket Layer for Amazon Prime</a>: I struggle with ecommerce UX for food shopping, so I made an IRL-supermarket browser add-on.</li>
+        <li><a href="https://example.com/bass" target="_blank" rel="noopener">Bass Transcriber</a>: For when you play something cool while jamming and immediately forget what you played.</li>
       </ul>
-    </article>
+    </section>
 
-    <!-- WRITING -->
-    <article class="scrap scrap--writing">
-      <h2 class="cutout">writing</h2>
+    <section>
+      <h2>writing</h2>
       <p>I majored in this, then didn't do it for a while, but I'm back. Posting microfiction on Substack. Also, I wrote a book with my mom. Working on short fiction, stay tuned.</p>
-      <ul class="entries">
-        <li>
-          <a href="https://kurochkagifts.com/" target="_blank" rel="noopener">More Than Borsch</a>
-          <span>A cookbook &amp; cultural compendium I made with my mom: Russian and Ukrainian recipes, food history and food writing.</span>
-        </li>
+      <ul>
+        <li><a href="https://kurochkagifts.com/" target="_blank" rel="noopener">More Than Borsch</a>: A cookbook &amp; cultural compendium I made with my mom: Russian and Ukrainian recipes, food history and food writing.</li>
+        <li><a href="https://substack.com/" target="_blank" rel="noopener">substack</a></li>
       </ul>
-      <p class="links"><a href="https://substack.com/" target="_blank" rel="noopener">substack</a></p>
-    </article>
+    </section>
 
-    <!-- ART: pics taped on; each links to Instagram
-         (TODO: each points to the profile for now; swap in each post's own link) -->
-    <article class="scrap scrap--art">
-      <h2 class="cutout">art</h2>
+    <!-- each pic links to Instagram (TODO: profile for now; swap in each post's own link) -->
+    <section>
+      <h2>art</h2>
       <p>Drawing and painting demented portraits, bright and whacky things, cats. Light social commentary.</p>
-      <div class="photos">
-        <a class="photo" href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener">
-          <img src="images/stool.jpg" width="112" height="140" loading="lazy" alt="Oil painting: a woman sitting on a yellow stool among large green rubber-plant leaves">
-        </a>
-        <a class="photo" href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener">
-          <img src="images/faces.jpg" width="152" height="114" loading="lazy" alt="Sketchbook spread of dozens of colorful watercolor faces on black">
-        </a>
-        <a class="photo" href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener">
-          <img src="images/underwater.jpg" width="112" height="140" loading="lazy" alt="Digital illustration: two figures dancing through a blue underwater garden">
-        </a>
-        <a class="photo" href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener">
-          <img src="images/collage.jpg" width="105" height="140" loading="lazy" alt="Collage: a seated figure holding a fish before an ornate frame, on a psychedelic background, captioned &quot;biology that borders on pure magic.&quot;">
-        </a>
-      </div>
-      <p class="links"><a href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener">instagram</a></p>
-    </article>
+      <ul>
+        <li><a href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener"><img src="images/stool.jpg" width="112" height="140" loading="lazy" alt="Oil painting: a woman sitting on a yellow stool among large green rubber-plant leaves"></a></li>
+        <li><a href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener"><img src="images/faces.jpg" width="152" height="114" loading="lazy" alt="Sketchbook spread of dozens of colorful watercolor faces on black"></a></li>
+        <li><a href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener"><img src="images/underwater.jpg" width="112" height="140" loading="lazy" alt="Digital illustration: two figures dancing through a blue underwater garden"></a></li>
+        <li><a href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener"><img src="images/collage.jpg" width="105" height="140" loading="lazy" alt="Collage: a seated figure holding a fish before an ornate frame, on a psychedelic background, captioned &quot;biology that borders on pure magic.&quot;"></a></li>
+        <li><a href="https://www.instagram.com/yana_b_art/" target="_blank" rel="noopener">instagram</a></li>
+      </ul>
+    </section>
 
   </main>
 
-  <!-- NYC time + weather, like a label-maker strip (js/widgets.js) -->
-  <p class="local" aria-live="off"></p>
+  <!-- NYC time + weather (js/widgets.js) -->
+  <footer><p class="local" aria-live="off"></p></footer>
 </body>
 </html>

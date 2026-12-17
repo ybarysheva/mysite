@@ -1,18 +1,14 @@
 # mysite
 
-Yana's personal site, zine style: each category is a torn paper scrap (different papers, tape,
-cut-out letter titles) on a photocopy-grey table. Desktop: a collage that fits one screen. Phones:
-one column, scraps a bit tilted and nudged. Plain HTML/CSS/JS, no build step. Planned-but-not-built
-ideas: [`IDEAS.md`](IDEAS.md).
+Yana's personal site. **Unstyled for now** (no CSS): just the content, one `<section>` per
+category (about, work, side projects, writing, art), while a new look gets designed. Plain
+HTML/JS, no build step. Planned-but-not-built ideas: [`IDEAS.md`](IDEAS.md).
 
 ## Files
 | | |
 |---|---|
 | `index.html` | All the content. |
-| `styles.css` | Look and feel (pop color + papers at the top, then one section per part). |
-| `js/main.js` | Starts everything. |
-| `js/zine.js` | Torn edges, tilts, cut-out titles, shrinking the type to fit one screen. |
-| `js/geometry.js` | Seeded random numbers (same look every visit). |
+| `js/main.js` | Starts the live bits. |
 | `js/widgets.js` | Email copy, NYC time + weather, last played, currently reading. |
 | `js/sky.js` | **Off for now.** The old time-of-day sky (see below). |
 | `api/now-playing.js` | Vercel function: Spotify last played / listening now. |
@@ -20,15 +16,12 @@ ideas: [`IDEAS.md`](IDEAS.md).
 | `tests/` | `npm test` (no network needed). |
 
 ## Editing content
-Each category is one `<article class="scrap scrap--work">`. Its title is `<h2 class="cutout">`
-(the letters get cut out automatically).
-- **New link:** add an `<a>` inside the scrap's `<p class="links">`.
-- **Project / writing piece:** copy an `<li>` in `<ul class="entries">` (link + one sentence).
-- **Art:** each pic is an `<a class="photo">` with an `<img>` inside `.photos` (link is the
-  Instagram profile for now; swap in each post's link).
-- **New category:** add an `<article class="scrap scrap--…">`, give it a paper (`--paper`) and a
-  spot in `grid-template-areas` in `styles.css`.
-- **Different random look:** change `SEED` in `js/zine.js`.
+Everything is in `index.html`. Links and projects are `<li>` items in each section's list; art pics
+are `<img>`s wrapped in Instagram links (profile for now; swap in each post's link). Elements with
+`js-…` classes are filled in by `js/widgets.js`, so keep those class names.
+
+Earlier looks, if anything is worth borrowing: zine scraps at commit `8c49851`, the clusters + sky
+version at `6ed2440`.
 
 ## Sky (off for now: `js/sky.js`)
 The old background followed the real sky over New York (sun color, light/dark, stars, the moon).
